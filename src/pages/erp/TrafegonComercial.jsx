@@ -2079,6 +2079,27 @@ function PSlideSistema() {
   )
 }
 
+function PSlideOnJuridico() {
+  return (
+    <ProdutoSlide
+      eyebrow="⚖️ Sistema On Jurídico"
+      cor={BLUE}
+      dor="Seu Google Ads sob controle, sem depender de ninguém."
+      contexto="Um sistema feito para a advogada acompanhar e gerenciar as próprias campanhas do Google Ads, com o WhatsApp conectado e automações trabalhando junto."
+      blocos={[
+        { titulo: 'Google Ads gerenciado', itens: 'Acompanhe e ajuste suas campanhas do Google Ads de forma simples, num só lugar.' },
+        { titulo: 'WhatsApp conectado', itens: 'Os contatos que chegam pelos anúncios caem no seu WhatsApp, integrado ao sistema.' },
+        { titulo: 'Automações', itens: 'As primeiras automações já configuradas para você não perder nenhum contato.' },
+        { titulo: 'Setup opcional · 1 salário mínimo', itens: 'Criamos sua conta de anúncios e a primeira campanha, conectamos o WhatsApp, montamos as primeiras automações e fazemos uma reunião de entrega.' },
+      ]}
+      preco="R$ 347/mês"
+      precoSub="plano de 12 meses · compra total parcelada em 12x de R$ 347"
+      extras={['Setup opcional: 1 salário mínimo', 'Conta de anúncios + 1ª campanha', 'WhatsApp + primeiras automações', 'Reunião de entrega']}
+      fecho="Anunciar no Google deixa de ser caixa-preta."
+    />
+  )
+}
+
 // P6 — Portfólio completo (visão geral)
 function PSlide06Portfolio() {
   const products = [
@@ -2498,6 +2519,7 @@ export const PITCH_SLIDES = [
   { id: 'pc2f', label: 'Duas frentes', C: PSlideDuasFrentes },
   { id: 'pcd',  label: 'Destravas',   C: PSlideDestravas },
   { id: 'pc09', label: 'Assessoria',  C: PSlide09Assessoria },
+  { id: 'pcoj', label: 'On Jurídico', C: PSlideOnJuridico },
   { id: 'pc11', label: 'CTA',         C: PSlide11CTA },
 ]
 
