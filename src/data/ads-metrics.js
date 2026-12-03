@@ -625,7 +625,7 @@ export const ERP_CLIENT_METRICS_MAP = {
   mayara_campos: 'mayara_campos',
 }
 
-// SYNC:START — gerado por scripts/sync-metrics.js em 2026-12-02
+// SYNC:START — gerado por scripts/sync-metrics.js em 2026-12-03
 const CLIENT_PERIODS = {
   "rizzotto": {
     "today": {
