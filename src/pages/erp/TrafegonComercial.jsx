@@ -5,6 +5,7 @@ import { PALESTRA_CAF_SLIDES } from './PalestraCAF'
 import { BONUS_GADS_SLIDES } from './BonusGoogleAds'
 import { IMPLEMENTACAO_APRES_SLIDES } from './ImplementacaoApresentacao'
 import { TREINAMENTO_JURIDICO_SLIDES } from './TreinamentoJuridico'
+import { JURISALES_PITCH_SLIDES } from './JurisalesPitch'
 
 const EsClub = lazy(() => import('./EsClub'))
 
@@ -3027,6 +3028,7 @@ const ESPACOS_BASE = [
       {
         value: 'palestras', label: '🎤 Apresentações',
         subs: [
+          { value: 'jurisales-pitch', label: '⚖️ Jurisales · Pitch de vendas' },
           { value: 'impl-apres',   label: '⚖️ Implementação Comercial' },
           { value: 'palestra-caf', label: '⚖️ Palestra CAF' },
           { value: 'bonus-gads',   label: '🎁 Bônus Google Ads' },
@@ -3137,6 +3139,15 @@ export default function TrafegonComercial() {
           {view === 'sites' && (
             <EmBreve icone="🌐" titulo="Sites e Landing Pages"
               descricao="Do site institucional à página de conversão que recebe o tráfego. O ativo onde o clique vira conversa." />
+          )}
+          {view === 'jurisales-pitch' && (
+            <div className="flex flex-col" style={{ height: 'calc(100vh - 240px)', minHeight: 420 }}>
+              <Slideshow slides={JURISALES_PITCH_SLIDES} accentColor="#B5122B" responsive
+                modeOptions={[
+                  { value: 'slide',   label: '🎬 Slides' },
+                  { value: 'roteiro', label: '🎙️ Roteiro do vendedor' },
+                ]} />
+            </div>
           )}
           {view === 'impl-apres' && (
             <div className="flex flex-col" style={{ height: 'calc(100vh - 240px)', minHeight: 420 }}>
