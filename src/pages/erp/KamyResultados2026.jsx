@@ -10,7 +10,7 @@ const soma  = (a, b) => (a == null || b == null) ? null : a + b
 const media = arr => { const v = arr.filter(x => x != null); return v.length ? Math.round(v.reduce((s, x) => s + x, 0) / v.length) : null }
 
 // Jan–jul: vendas = oportunidades ganhas no GHL, com mídia completa.
-// Ago–out: faturamento e investimento informados no fechamento do mês; alcance,
+// Ago–nov: faturamento informado no fechamento do mês e investimento dos relatórios Meta/Google; alcance,
 // impressões, views, negócios e leads ainda não lançados (null = sem dado, nunca zero).
 const MESES = [
   { m: 'Jan', vendas: 22119.41,  negocios: 32, meta: { inv: 947.67,  alc: 23410, imp: 175194, leads: 83 },  yt: { inv: 172.64, alc: 35812, imp: 51353,  views: 5908 } },
@@ -23,6 +23,7 @@ const MESES = [
   { m: 'Ago', vendas: 92845,     negocios: 71, meta: { inv: 1977, alc: null, imp: null, leads: 90 }, yt: { inv: 96,  alc: null, imp: null, views: null }, parcial: true },
   { m: 'Set', vendas: 119732,    negocios: 83, meta: { inv: 1996, alc: null, imp: null, leads: 121 }, yt: { inv: 47,  alc: null, imp: null, views: null }, parcial: true },
   { m: 'Out', vendas: 139252,    negocios: 82, meta: { inv: 1725, alc: null, imp: null, leads: 93 }, yt: { inv: 457, alc: null, imp: null, views: null }, parcial: true, pico: true },
+  { m: 'Nov', vendas: 99700,     negocios: null, meta: { inv: 1844.48, alc: null, imp: null, leads: 93 }, yt: { inv: 502.42, alc: null, imp: null, views: null }, parcial: true },
 ]
 
 const CANAIS = {
@@ -46,13 +47,13 @@ const INSIGHTS = [
     dado: 'R$ 139,3 mil em faturamento, ROAS de 63,8× e o maior ticket médio do ano (R$ 1.698) — superou junho (R$ 110,7 mil), que era o recorde até então.',
     acao: 'Registrar as ofertas e criativos de outubro e repetir a fórmula em novembro e dezembro.' },
   { cor: '#6eda2c', icon: TrendingUp, titulo: 'Três meses de alta, puxados pelo ticket',
-    dado: 'Faturamento +50% de agosto a outubro (R$ 92,8 mil → R$ 139,3 mil). O que mais cresceu foi o ticket médio (R$ 1.308 → R$ 1.698).',
+    dado: 'Faturamento +50% de agosto a outubro (R$ 92,8 mil → R$ 139,3 mil). O que mais cresceu foi o ticket médio (R$ 1.308 → R$ 1.698). Novembro fechou em R$ 99,7 mil.',
     acao: 'O cliente está comprando mais por pedido. Com verba estável em ~R$ 2,1 mil/mês, escalar o orçamento tende a trazer mais negócios desse ticket.' },
-  { cor: '#ea8a29', icon: Rocket, titulo: 'Retorno de 45× no ano',
-    dado: 'R$ 814,6 mil de vendas/faturamento para R$ 18,1 mil investidos em mídia de janeiro a outubro.',
+  { cor: '#ea8a29', icon: Rocket, titulo: 'Retorno de 44,7× no ano',
+    dado: 'R$ 914,3 mil de vendas/faturamento para R$ 20,4 mil investidos em mídia de janeiro a novembro.',
     acao: 'Com retorno nesse nível, o limite de crescimento é a verba e a capacidade de atendimento, não a conversão.' },
   { cor: '#3b82f6', icon: Eye, titulo: 'Google/YouTube caiu em agosto e setembro',
-    dado: 'O investimento saiu de ~R$ 457/mês para R$ 96 (ago) e R$ 47 (set), e voltou a R$ 457 em outubro. De jan a jul o canal entregou 64,9 mil views a ~R$ 0,04 cada.',
+    dado: 'O investimento saiu de ~R$ 457/mês para R$ 96 (ago) e R$ 47 (set), voltou a R$ 457 em outubro e fechou novembro em R$ 502. De jan a jul o canal entregou 64,9 mil views a ~R$ 0,04 cada.',
     acao: 'Manter o canal estável: é o que sustenta o reconhecimento de marca na região a custo mínimo.' },
 ]
 
@@ -113,7 +114,7 @@ export default function KamyResultados2026({ color = '#be29ec' }) {
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/70">Kamy · Materiais de Construção &amp; Tintas</p>
             <h2 className="text-2xl lg:text-3xl font-black mt-1">Resultados 2026</h2>
-            <p className="text-xs text-white/70 mt-1">Janeiro a outubro · Meta Ads + Google/YouTube + vendas</p>
+            <p className="text-xs text-white/70 mt-1">Janeiro a novembro · Meta Ads + Google/YouTube + vendas</p>
           </div>
           <div className="text-right">
             <p className="text-[11px] font-bold uppercase tracking-widest text-white/70">Vendas fechadas</p>
@@ -257,7 +258,7 @@ export default function KamyResultados2026({ color = '#be29ec' }) {
         <h3 className="text-base font-extrabold text-text mb-1 flex items-center gap-2">
           <Lightbulb size={16} style={{ color }} /> Insights &amp; recomendações
         </h3>
-        <p className="text-xs text-muted mb-4">Leitura dos números de jan–out e próximos passos</p>
+        <p className="text-xs text-muted mb-4">Leitura dos números de jan–nov e próximos passos</p>
         <div className="grid md:grid-cols-2 gap-3">
           {INSIGHTS.map((it, i) => (
             <motion.div
@@ -287,8 +288,8 @@ export default function KamyResultados2026({ color = '#be29ec' }) {
         <p className="text-[11px] text-muted leading-relaxed">
           <b className="text-text-2">Método:</b> investimento por mês vindo dos relatórios do Meta Ads e Google Ads (YouTube);
 alcance = pessoas únicas por plataforma (Meta: alcance · YouTube: "usuários exclusivos"), exibido como média mensal, pois as mesmas pessoas se repetem entre os meses.
-          Vendas = oportunidades com status <b>ganho</b> no GHL (jan–jul) e faturamento informado no fechamento do mês (ago–out).
-          Em ago–out ainda não foram lançados alcance, impressões e views, por isso aparecem como "—" e ficam fora das médias.
+          Vendas = oportunidades com status <b>ganho</b> no GHL (jan–jul) e faturamento informado no fechamento do mês (ago–nov).
+          Em ago–nov ainda não foram lançados alcance, impressões e views, por isso aparecem como "—" e ficam fora das médias.
           ROAS é direcional — nem todo negócio veio 100% da mídia paga.
         </p>
       </motion.div>
