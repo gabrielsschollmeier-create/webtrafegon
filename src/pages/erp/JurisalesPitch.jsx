@@ -9,139 +9,89 @@ const BRANCO = '#FFFFFF'
 const CARTAO = '#26262B'
 const TEXTO = '#4A4A52'
 const APAGADO = '#8A8A93'
-
 const FONTE = { fontFamily: "'Inter', system-ui, sans-serif" }
-
 const sobe = (delay = 0) => ({
   initial: { opacity: 0, y: 18 },
   animate: { opacity: 1, y: 0 },
   transition: { delay, duration: 0.45, ease: [0.22, 1, 0.36, 1] },
 })
-
 const real = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })
 
 const ROTEIRO = {
   capa: {
-    etapa: 'Abertura', tempo: '1 min', foco: 'Pedir permissão para perguntar',
+    etapa: 'Abertura', tempo: '2 min', foco: 'Pedir permissão e fazer ele contar como capta hoje',
     falas: [
-      '"Antes de eu mostrar qualquer coisa, posso te fazer algumas perguntas sobre como o escritório consegue cliente hoje?"',
-      '"Se no fim não fizer sentido para você, eu mesmo te falo. Combinado?"',
+      '"Antes de eu mostrar qualquer coisa, posso te fazer três perguntas sobre como o escritório consegue cliente hoje?"',
+      '"De onde vieram os últimos cinco clientes? Você anuncia hoje? Quem responde o WhatsApp quando chega contato novo?"',
     ],
-    exec: ['Confirme quem decide. Se houver sócio, traga para a conversa agora.'],
+    exec: ['Anote as respostas com as palavras dele. Você vai devolvê-las no fechamento.', 'Confirme quem decide. Se houver sócio, traga para a conversa agora.'],
   },
-  situacao: {
-    etapa: 'S · Situação', tempo: '3 min', foco: 'Ele fala, você anota com as palavras dele',
-    falas: [
-      '"De onde vieram os últimos cinco clientes que fecharam com você?"',
-      '"Você anuncia hoje? Sozinho ou com agência? Quanto investe por mês?"',
-      '"Quando chega um contato novo no WhatsApp, quem responde e em quanto tempo?"',
-    ],
-    exec: ['Anote as respostas literais. Você vai devolvê-las no fechamento.'],
-  },
-  indicacao: {
-    etapa: 'P · Problema', tempo: '2 min', foco: 'A dor da imprevisibilidade',
-    falas: [
-      '"Como foram os últimos três meses? Teve mês cheio e mês parado?"',
-      '"Quando entra um mês fraco, o que você faz para trazer cliente?"',
-    ],
-    exec: ['Se ele disser que nunca falta cliente, pergunte quanto quer crescer em 12 meses e de onde virá esse crescimento.'],
-  },
-  relatorio: {
-    etapa: 'P · Problema', tempo: '2 min', foco: 'Ele perceber que não tem o número que importa',
+  dores: {
+    etapa: 'Problema', tempo: '3 min', foco: 'Ele admitir que não tem o número que importa',
     falas: [
       '"Quanto custou o último cliente que veio de anúncio?"',
-      '"Tem tudo neste relatório. Menos a única coluna que paga o seu aluguel."',
-    ],
-    exec: ['Se ele não souber o número, fique em silêncio. Não salve ele da pergunta.'],
-  },
-  whatsapp: {
-    etapa: 'P · Problema', tempo: '2 min', foco: 'Mostrar o vazamento que ele não vê',
-    falas: [
       '"Quantos contatos chegaram no mês passado e não viraram consulta?"',
-      '"No escritório piloto, a maior parte da perda estava no atendimento, não no anúncio. Quem paga pelo contato e perde no WhatsApp paga duas vezes."',
+      '"No escritório piloto, a maior parte da perda estava no atendimento, não no anúncio."',
     ],
-    exec: ['Os 74% são de um escritório. Nunca apresente como média de mercado.'],
+    exec: ['Se ele não souber responder, fique em silêncio. Não salve ele da pergunta.', 'Os 74% são de um escritório. Nunca apresente como média de mercado.'],
   },
   calculadora: {
-    etapa: 'I · Implicação', tempo: '3 min', foco: 'Ele mesmo calcula o tamanho da dor',
+    etapa: 'Implicação', tempo: '3 min', foco: 'Ele mesmo calcula o tamanho da dor',
     falas: [
       '"Quanto vale, em média, um contrato no seu escritório?"',
-      '"Quantos contatos você acha que se perdem por mês? Seja conservador."',
+      '"Quantos clientes você acha que se perdem por mês? Seja conservador."',
       '"Não sou eu dizendo. São os seus números."',
     ],
-    exec: ['Use os botões com os números que ELE disser. Depois do total, fique em silêncio.'],
+    exec: ['Use os botões com os números que ELE disser. Depois do total, fique em silêncio.', 'Guarde esse valor: ele volta na ancoragem e em qualquer objeção de preço.'],
   },
   inimigo: {
-    etapa: 'I · Inimigo em comum', tempo: '2 min', foco: 'Ele deixa de se culpar',
+    etapa: 'Inimigo em comum', tempo: '2 min', foco: 'Ele deixa de se culpar e muda de lado',
     falas: [
       '"Não é culpa sua. O modelo tradicional cobra pela atividade, não pelo resultado do escritório."',
       '"Quanto menos você enxerga, mais você depende de quem enxerga por você."',
+      '"Qual dessas linhas você já viveu?"',
     ],
-    exec: ['O inimigo é o modelo, nunca uma agência pelo nome nem a agência dele.'],
+    exec: ['O inimigo é o modelo, nunca uma agência pelo nome nem a agência dele.', 'Se ele contar uma história de agência, deixe contar inteira. É o momento mais forte da venda.'],
   },
   necessidade: {
-    etapa: 'N · Necessidade', tempo: '2 min', foco: 'Ele diz o que quer e concorda com os critérios',
+    etapa: 'Necessidade', tempo: '2 min', foco: 'Ele diz o que quer e concorda com os critérios',
     falas: [
       '"Se você soubesse, todo mês, quanto custou cada contrato e onde os contatos param, o que mudaria?"',
       '"Qualquer solução que você escolher, comigo ou não, precisa ter essas três coisas. Concorda?"',
     ],
-    exec: ['Espere a resposta inteira e anote. Só avance com um "sim" claro aos critérios.'],
+    exec: ['Anote a resposta literal. É a frase que você repete no fechamento.', 'Só avance com um "sim" claro aos três critérios.'],
   },
-  produto: {
-    etapa: 'Solução', tempo: '3 min', foco: 'Mostrar só o que resolve a dor que ele contou',
+  solucao: {
+    etapa: 'Solução', tempo: '3 min', foco: 'Mostrar que cada critério está atendido',
     falas: [
-      '"A Jurisales junta o anúncio e o atendimento no mesmo lugar, do contato ao contrato assinado."',
-      '"Você me disse que [dor dele]. É aqui que isso aparece."',
-    ],
-    exec: ['Escolha dois módulos, no máximo. Se for ao vivo, abra o CRM agora.'],
-  },
-  controle: {
-    etapa: 'Solução', tempo: '2 min', foco: 'Tirar o medo de perder o controle',
-    falas: [
-      '"A conta de anúncios fica no seu nome. Nada muda na campanha sem você confirmar."',
+      '"Critério 1: aqui você vê o custo de cada contrato. Critério 2: cada contato tem fase e próximo passo. Critério 3: a conta é sua e nada muda sem você."',
       '"E a gente não promete cliente. Prometer resultado é vedado ao advogado, e a gente respeita isso."',
     ],
-    exec: ['Se ele já teve problema com agência, dê tempo a este slide.'],
+    exec: ['Conecte cada ponto a um critério que ele aceitou. Se for ao vivo, abra o CRM agora.'],
   },
   ancora: {
-    etapa: 'Preço · ancoragem', tempo: '2 min', foco: 'Comparar com o contrato, não com zero',
+    etapa: 'Valor', tempo: '2 min', foco: 'Comparar o preço com o que ele perde, não com zero',
     falas: [
       '"Antes do preço: se fizer sentido, tem algum outro motivo que te impediria de começar hoje?"',
       '"Você calculou que perde [valor da calculadora] por ano. Olha o que custa enxergar isso."',
     ],
     exec: ['A pergunta de compromisso vem ANTES do preço. Resolva qualquer objeção agora.'],
   },
-  entregas: {
-    etapa: 'Preço · entregas', tempo: '2 min', foco: 'Indicar um plano, não mostrar três',
+  investimento: {
+    etapa: 'Investimento', tempo: '3 min', foco: 'Indicar um plano e falar o preço com segurança',
     falas: [
       '"O sistema é o mesmo nos três. Muda quanto você usa a inteligência e quanto acompanhamento tem."',
-      '"Pelo que você me contou, o plano que faz sentido é o [plano]."',
+      '"Pelo que você me contou, o [plano] faz sentido. Implantação única de R$ 997 e 12x de R$ [parcela]."',
     ],
-    exec: ['Autônomo começando: Essencial. Já anuncia: Profissional. Quer alguém olhando junto: Avançado.'],
-  },
-  investimento: {
-    etapa: 'Preço · investimento', tempo: '2 min', foco: 'Apresentar implantação e parcela com segurança',
-    falas: [
-      '"A implantação é um valor único de R$ 997. É ela que deixa tudo pronto para você não começar do zero."',
-      '"Depois, o plano é 12x de R$ [parcela]. A verba de anúncio vai direto para o Google."',
-    ],
-    exec: ['Fale o preço e pare de falar. Quem fala primeiro depois do preço perde.', 'Se pedir desconto, volte à calculadora antes de qualquer concessão.'],
-  },
-  objecoes: {
-    etapa: 'Objeções', tempo: 'quando surgir', foco: 'Responder curto e voltar ao fechamento',
-    falas: [
-      'Ouça a objeção inteira, repita com as palavras dele e só então responda.',
-      'Depois: "Isso resolve a sua dúvida?" e volte ao fechamento.',
-    ],
-    exec: ['Objeção de preço volta à calculadora, nunca ao desconto.'],
+    exec: ['Autônomo começando: Essencial. Já anuncia: Profissional. Quer alguém olhando junto: Avançado.', 'Fale o preço e pare de falar.'],
   },
   cta: {
     etapa: 'Fechamento', tempo: '2 min', foco: 'Sair com o plano escolhido e a implantação agendada',
     falas: [
-      '"Qual plano faz mais sentido para você: o [plano indicado] ou o [outro]?"',
-      '"Você me disse que [frase dele na necessidade]. A implantação começa por isso."',
+      '"Você me disse que [frase dele na necessidade]. Qual plano faz mais sentido: o [indicado] ou o [outro]?"',
+      'Objeções: "Já tenho agência" → dá para usar junto e ver o que ela entrega. "Está caro" → volte à calculadora. "Vou pensar" → "o que exatamente? Se for preço ou tempo, resolvemos agora."',
     ],
-    exec: ['Dê duas opções, não uma pergunta de sim ou não.', 'Não termine sem a reunião de implantação marcada com dia e hora.'],
+    exec: ['Dê duas opções, não uma pergunta de sim ou não.', 'Não termine sem a implantação marcada com dia e hora.'],
   },
 }
 
@@ -172,7 +122,6 @@ function Roteiro({ id }) {
     </div>
   )
 }
-
 function Tela({ claro, children }) {
   return (
     <div className="h-full relative overflow-hidden flex flex-col px-20 py-14"
@@ -185,7 +134,6 @@ function Tela({ claro, children }) {
     </div>
   )
 }
-
 function Rotulo({ children, claro }) {
   return (
     <motion.div {...sobe()} className="flex items-center gap-3 mb-5">
@@ -194,7 +142,6 @@ function Rotulo({ children, claro }) {
     </motion.div>
   )
 }
-
 function Titulo({ children, tamanho = 54 }) {
   return (
     <motion.h2 {...sobe(0.05)} className="font-extrabold"
@@ -203,15 +150,12 @@ function Titulo({ children, tamanho = 54 }) {
     </motion.h2>
   )
 }
-
 const Destaque = ({ children }) => <span style={{ color: CEREJA }}>{children}</span>
-
 function modo(id, C) {
   return function Slide({ mode }) {
     return mode === 'roteiro' ? <Roteiro id={id} /> : <C />
   }
 }
-
 function Capa() {
   return (
     <div className="h-full relative overflow-hidden flex flex-col justify-center px-24"
@@ -227,119 +171,6 @@ function Capa() {
     </div>
   )
 }
-
-function Situacao() {
-  const itens = [
-    { n: '01', t: 'Indicação', d: 'De onde vieram os últimos cinco clientes que fecharam com você?' },
-    { n: '02', t: 'Anúncios', d: 'Você anuncia hoje? Sozinho ou com agência? Quanto investe por mês?' },
-    { n: '03', t: 'Atendimento', d: 'Quando chega um contato novo no WhatsApp, quem responde e em quanto tempo?' },
-  ]
-  return (
-    <Tela claro>
-      <Rotulo claro>Antes de tudo, me conta</Rotulo>
-      <Titulo>Como o seu escritório <Destaque>consegue cliente</Destaque> hoje?</Titulo>
-      <div className="grid grid-cols-3 gap-6 mt-12">
-        {itens.map((it, i) => (
-          <motion.div key={it.n} {...sobe(0.15 + i * 0.1)} className="rounded-2xl p-8" style={{ background: ROSA }}>
-            <div className="text-[15px] font-extrabold" style={{ color: CEREJA }}>{it.n}</div>
-            <div className="text-[30px] font-extrabold mt-2">{it.t}</div>
-            <p className="text-[20px] leading-relaxed mt-3" style={{ color: TEXTO }}>{it.d}</p>
-          </motion.div>
-        ))}
-      </div>
-    </Tela>
-  )
-}
-
-function Indicacao() {
-  const meses = [['Jan', 7], ['Fev', 2], ['Mar', 9], ['Abr', 1], ['Mai', 0], ['Jun', 6], ['Jul', 3], ['Ago', 8], ['Set', 1]]
-  return (
-    <Tela>
-      <Rotulo>Dor 1 · Imprevisibilidade</Rotulo>
-      <Titulo>Mês cheio, mês vazio. <Destaque>E você não escolhe qual.</Destaque></Titulo>
-      <div className="flex items-end gap-5 mt-12" style={{ height: 250 }}>
-        {meses.map(([m, v], i) => (
-          <div key={m} className="flex-1 flex flex-col items-center justify-end h-full gap-3">
-            <motion.div initial={{ height: 0 }} animate={{ height: `${Math.max(v, 0.3) * 10}%` }}
-              transition={{ delay: 0.2 + i * 0.06, duration: 0.5 }}
-              className="w-full rounded-t-xl" style={{ background: v <= 2 ? CEREJA : '#3A3A42' }} />
-            <span className="text-[17px] font-semibold" style={{ color: v <= 2 ? ROSA : APAGADO }}>{m}</span>
-          </div>
-        ))}
-      </div>
-      <motion.p {...sobe(0.8)} className="text-[22px] mt-8" style={{ color: CINZA }}>
-        Quem depende só de indicação não planeja contratação, não planeja investimento e não planeja férias.
-      </motion.p>
-    </Tela>
-  )
-}
-
-function Relatorio() {
-  const linhas = [['Impressões', '48.300'], ['Cliques', '1.240'], ['CTR', '2,6%'], ['Custo por clique', 'R$ 1,85'], ['Alcance', '21.700']]
-  return (
-    <Tela claro>
-      <Rotulo claro>Dor 2 · Crescer no escuro</Rotulo>
-      <div className="flex items-center gap-14">
-        <div style={{ width: 520 }}>
-          <Titulo tamanho={46}>Tem tudo no relatório. <Destaque>Menos o que importa.</Destaque></Titulo>
-          <motion.p {...sobe(0.15)} className="text-[21px] leading-relaxed mt-6" style={{ color: TEXTO }}>
-            Clique não paga aluguel. Contrato paga. E é justamente a coluna de contratos que nunca aparece.
-          </motion.p>
-        </div>
-        <motion.div {...sobe(0.25)} className="flex-1 rounded-2xl overflow-hidden" style={{ border: `2px solid ${CINZA}` }}>
-          <div className="px-7 py-4 text-[14px] font-bold uppercase tracking-widest" style={{ background: CINZA, color: TEXTO }}>Relatório mensal de anúncios</div>
-          {linhas.map(([k, v]) => (
-            <div key={k} className="flex justify-between px-7 py-3 text-[20px]" style={{ borderTop: `1px solid ${CINZA}` }}>
-              <span style={{ color: TEXTO }}>{k}</span><span className="font-bold">{v}</span>
-            </div>
-          ))}
-          <div className="flex justify-between px-7 py-4 text-[22px] font-extrabold" style={{ background: ROSA, borderTop: `2px dashed ${CEREJA}` }}>
-            <span style={{ color: CEREJA }}>Contratos fechados</span><span style={{ color: CEREJA }}>?</span>
-          </div>
-          <div className="flex justify-between px-7 py-4 text-[22px] font-extrabold" style={{ background: ROSA }}>
-            <span style={{ color: CEREJA }}>Custo por contrato</span><span style={{ color: CEREJA }}>?</span>
-          </div>
-        </motion.div>
-      </div>
-    </Tela>
-  )
-}
-
-function Whatsapp() {
-  const msgs = [
-    { de: 'lead', h: '14:02', t: 'Boa tarde, vi o anúncio. Preciso de ajuda com um divórcio, vocês atendem?' },
-    { de: 'adv', h: '19:47', t: 'Boa noite! Atendemos sim, podemos agendar uma conversa?' },
-    { de: 'lead', h: '19:52', t: 'Obrigado, mas já fechei com outro escritório que me respondeu na hora.' },
-  ]
-  return (
-    <Tela>
-      <Rotulo>Dor 3 · O contato que você pagou e perdeu</Rotulo>
-      <div className="flex items-center gap-14">
-        <div style={{ width: 500 }}>
-          <Titulo tamanho={46}>O anúncio funcionou. <Destaque>O cliente foi para outro.</Destaque></Titulo>
-          <motion.p {...sobe(0.15)} className="text-[21px] leading-relaxed mt-6" style={{ color: CINZA }}>
-            Ninguém te avisa quantas conversas terminam assim. Elas simplesmente somem do WhatsApp.
-          </motion.p>
-          <motion.div {...sobe(0.3)} className="mt-8 flex items-center gap-5">
-            <span className="text-[64px] font-extrabold" style={{ color: CEREJA, letterSpacing: '-3px', lineHeight: 1 }}>74%</span>
-            <span className="text-[17px] leading-snug" style={{ color: CINZA }}>da perda no funil do escritório piloto estava no atendimento, não no anúncio.</span>
-          </motion.div>
-        </div>
-        <motion.div {...sobe(0.25)} className="flex-1 rounded-3xl p-6 flex flex-col gap-3" style={{ background: CARTAO }}>
-          {msgs.map((m, i) => (
-            <motion.div key={i} {...sobe(0.4 + i * 0.35)} className={`max-w-[85%] rounded-2xl px-5 py-3 ${m.de === 'adv' ? 'self-end' : 'self-start'}`}
-              style={{ background: m.de === 'adv' ? '#3A3A42' : BRANCO, color: m.de === 'adv' ? BRANCO : GRAFITE }}>
-              <div className="text-[18px] leading-snug">{m.t}</div>
-              <div className="text-[13px] mt-1 text-right font-bold" style={{ color: m.h === '19:47' ? CEREJA : APAGADO }}>{m.h}</div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-    </Tela>
-  )
-}
-
-
 function Passo({ rotulo, valor, menos, mais }) {
   return (
     <div className="rounded-2xl p-6 flex-1" style={{ background: CARTAO }}>
@@ -352,7 +183,6 @@ function Passo({ rotulo, valor, menos, mais }) {
     </div>
   )
 }
-
 function Calculadora() {
   const [honorario, setHonorario] = useState(3000)
   const [perdidos, setPerdidos] = useState(2)
@@ -378,7 +208,6 @@ function Calculadora() {
     </Tela>
   )
 }
-
 function Inimigo() {
   const linhas = [
     ['Cobra pela atividade: posts, cliques, alcance', 'Precisa saber quanto custou cada contrato'],
@@ -405,8 +234,6 @@ function Inimigo() {
     </Tela>
   )
 }
-
-
 function Necessidade() {
   const crit = [
     { n: '1', t: 'Ver o custo de cada contrato', d: 'Não de cada clique. De cada cliente que assinou.' },
@@ -431,63 +258,6 @@ function Necessidade() {
     </div>
   )
 }
-
-function Produto() {
-  const fases = ['Anúncio', 'Lead', 'Qualificado', 'Consulta', 'Contrato']
-  const mods = ['Google Ads integrado', 'CRM com as fases', 'Custo por contrato', 'Relatório de buscas', 'Metas e insights', 'Checagem OAB']
-  return (
-    <Tela claro>
-      <Rotulo claro>A solução</Rotulo>
-      <Titulo>Do lead ao cliente, <Destaque>em um só lugar</Destaque>.</Titulo>
-      <motion.p {...sobe(0.12)} className="text-[21px] mt-4" style={{ color: TEXTO, maxWidth: 940 }}>
-        Cada contato entra com a origem dele. Quando vira contrato, o sistema sabe de onde veio e quanto custou.
-      </motion.p>
-      <div className="flex items-center gap-3 mt-10">
-        {fases.map((f, i) => (
-          <motion.div key={f} {...sobe(0.2 + i * 0.08)} className="flex items-center gap-3 flex-1">
-            <div className="flex-1 rounded-2xl py-5 text-center text-[22px] font-extrabold"
-              style={{ background: i === fases.length - 1 ? CEREJA : ROSA, color: i === fases.length - 1 ? BRANCO : GRAFITE }}>{f}</div>
-            {i < fases.length - 1 && <span className="text-[26px] font-bold" style={{ color: CEREJA }}>›</span>}
-          </motion.div>
-        ))}
-      </div>
-      <motion.div {...sobe(0.65)} className="flex gap-2 mt-8">
-        {mods.map(m => (
-          <span key={m} className="px-3 py-2 rounded-full text-[14px] font-semibold whitespace-nowrap" style={{ border: `2px solid ${CINZA}` }}>
-            <span style={{ color: CEREJA }}>✓ </span>{m}
-          </span>
-        ))}
-      </motion.div>
-    </Tela>
-  )
-}
-
-function Controle() {
-  const itens = [
-    { t: 'A conta é sua', d: 'A conta de anúncios fica no nome do advogado, com todo o histórico.' },
-    { t: 'Nada muda sem você', d: 'O sistema sugere. Nenhuma alteração de campanha sem a sua confirmação.' },
-    { t: 'Cobrança intocada', d: 'Nunca altera cartão, forma de pagamento ou cobrança do Google.' },
-  ]
-  return (
-    <Tela>
-      <Rotulo>Você no comando</Rotulo>
-      <Titulo tamanho={50}>O advogado decide. <Destaque>O sistema trabalha.</Destaque></Titulo>
-      <div className="grid grid-cols-3 gap-5 mt-10">
-        {itens.map((it, i) => (
-          <motion.div key={it.t} {...sobe(0.12 + i * 0.08)} className="rounded-2xl p-7" style={{ background: CARTAO }}>
-            <div className="text-[25px] font-extrabold">{it.t}</div>
-            <p className="text-[18px] leading-relaxed mt-2" style={{ color: CINZA }}>{it.d}</p>
-          </motion.div>
-        ))}
-      </div>
-      <motion.div {...sobe(0.45)} className="rounded-2xl px-8 py-5 mt-5 flex items-center justify-between gap-8" style={{ background: CEREJA }}>
-        <span className="text-[26px] font-extrabold whitespace-nowrap">Não prometemos clientes.</span>
-        <span className="text-[18px]" style={{ color: ROSA }}>Textos checados pelo Provimento 205. Mostramos de onde os clientes vêm e quanto custam.</span>
-      </motion.div>
-    </Tela>
-  )
-}
-
 function Ancora() {
   const barras = [
     { t: 'Um contrato médio de honorários', v: 'R$ 3.000', w: 100, cor: '#3A3A42' },
@@ -521,128 +291,6 @@ function Ancora() {
     </Tela>
   )
 }
-
-const PLANOS = [
-  { nome: 'Essencial', preco: 347, para: 'Começando a receber clientes pela internet' },
-  { nome: 'Profissional', preco: 497, para: 'Já anuncia e quer crescer com método', destaque: true },
-  { nome: 'Avançado', preco: 897, para: 'Quer um especialista olhando junto' },
-]
-
-const ENTREGAS = [
-  { grupo: 'Sistema' },
-  { t: 'CRM com as fases e custo por contrato', v: ['✓', '✓', '✓'] },
-  { t: 'Google Ads integrado e relatório de buscas', v: ['✓', '✓', '✓'] },
-  { t: 'Metas, insights e checagem OAB', v: ['✓', '✓', '✓'] },
-  { grupo: 'Inteligência por mês' },
-  { t: 'Perguntas à inteligência', v: ['50', '200', '400'] },
-  { t: 'Planos de campanha', v: ['5', '20', '40'] },
-  { grupo: 'Acompanhamento' },
-  { t: 'Suporte pelo WhatsApp', v: ['Padrão', 'Prioritário', 'Prioritário'] },
-  { t: 'Reunião mensal com especialista', v: ['—', '—', '30 min'] },
-]
-
-function Entregas() {
-  return (
-    <Tela claro>
-      <Rotulo claro>O que cada plano entrega</Rotulo>
-      <motion.div {...sobe(0.1)} className="rounded-2xl overflow-hidden" style={{ border: `2px solid ${CINZA}` }}>
-        <div className="grid" style={{ gridTemplateColumns: '1.9fr 1fr 1fr 1fr' }}>
-          <div className="px-6 py-4" style={{ background: CINZA }} />
-          {PLANOS.map(p => (
-            <div key={p.nome} className="px-5 py-3 text-center" style={{ background: p.destaque ? GRAFITE : CINZA, color: p.destaque ? BRANCO : GRAFITE }}>
-              <div className="text-[21px] font-extrabold">{p.nome}</div>
-              <div className="text-[13px] mt-0.5" style={{ color: p.destaque ? CINZA : TEXTO }}>{p.para}</div>
-            </div>
-          ))}
-        </div>
-        {ENTREGAS.map(e => e.grupo ? (
-          <div key={e.grupo} className="px-6 py-1.5 text-[12px] font-extrabold uppercase tracking-widest" style={{ background: ROSA, color: CEREJA }}>{e.grupo}</div>
-        ) : (
-          <div key={e.t} className="grid items-center" style={{ gridTemplateColumns: '1.9fr 1fr 1fr 1fr', borderTop: `1px solid ${CINZA}` }}>
-            <div className="px-6 py-2 text-[17px]" style={{ color: TEXTO }}>{e.t}</div>
-            {e.v.map((v, j) => (
-              <div key={j} className="px-5 py-2 text-center text-[18px] font-bold"
-                style={{ color: v === '✓' ? CEREJA : v === '—' ? APAGADO : GRAFITE, background: PLANOS[j].destaque ? '#F6F6F8' : 'transparent' }}>{v}</div>
-            ))}
-          </div>
-        ))}
-      </motion.div>
-    </Tela>
-  )
-}
-
-function Investimento() {
-  const setup = ['Conexão e revisão da conta do Google Ads', 'CRM configurado com as áreas e fases do escritório', 'Primeira campanha estruturada, aprovada por você', 'Treinamento da equipe para o dia a dia']
-  return (
-    <Tela>
-      <Rotulo>Investimento</Rotulo>
-      <div className="grid gap-6" style={{ gridTemplateColumns: '1fr 1.3fr' }}>
-        <motion.div {...sobe(0.1)} className="rounded-2xl p-8 flex flex-col" style={{ background: CARTAO }}>
-          <div className="text-[14px] font-bold uppercase tracking-widest" style={{ color: ROSA }}>1 · Implantação</div>
-          <div className="flex items-baseline gap-2 mt-3">
-            <span className="text-[20px] font-bold">R$</span>
-            <span className="text-[60px] font-extrabold" style={{ letterSpacing: '-2px' }}>997</span>
-          </div>
-          <div className="text-[16px]" style={{ color: CINZA }}>pagamento único</div>
-          <div className="flex flex-col gap-2.5 mt-6">
-            {setup.map(s => (
-              <div key={s} className="flex gap-2 text-[17px] leading-snug"><span style={{ color: CEREJA }}>✓</span><span>{s}</span></div>
-            ))}
-          </div>
-        </motion.div>
-        <motion.div {...sobe(0.2)} className="flex flex-col gap-4">
-          <div className="text-[14px] font-bold uppercase tracking-widest" style={{ color: ROSA }}>2 · Plano</div>
-          {PLANOS.map(p => (
-            <div key={p.nome} className="rounded-2xl px-7 py-4 flex items-center justify-between"
-              style={{ background: p.destaque ? CEREJA : CARTAO }}>
-              <div>
-                <div className="flex items-center gap-3">
-                  <span className="text-[24px] font-extrabold">{p.nome}</span>
-                  {p.destaque && <span className="text-[11px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full" style={{ background: BRANCO, color: CEREJA }}>Recomendado</span>}
-                </div>
-                <div className="text-[15px] mt-1" style={{ color: p.destaque ? ROSA : CINZA }}>
-                  Valor do plano: {real(p.preco * 12)}
-                </div>
-              </div>
-              <div className="text-right">
-                <span className="text-[18px] font-bold">12x de R$ </span>
-                <span className="text-[44px] font-extrabold" style={{ letterSpacing: '-1.5px' }}>{p.preco}</span>
-              </div>
-            </div>
-          ))}
-          <div className="text-[15px]" style={{ color: APAGADO }}>A verba de anúncio é paga direto ao Google, fora do plano.</div>
-        </motion.div>
-      </div>
-    </Tela>
-  )
-}
-
-function Objecoes() {
-  const obj = [
-    { o: '"Já tenho agência."', r: 'Dá para usar junto. A Jurisales mostra quanto cada contrato custou, com ou sem agência.' },
-    { o: '"Não tenho tempo para mais um sistema."', r: 'O dia a dia é registrar o contato e mudar a fase. O resto o sistema calcula.' },
-    { o: '"Marketing de advogado é proibido."', r: 'Publicidade informativa é permitida pelo Provimento 205. Os textos passam por checagem.' },
-    { o: '"Isso garante cliente?"', r: 'Não. Mostra de onde os clientes vêm, quanto custam e onde se perdem.' },
-    { o: '"Está caro."', r: 'Volte à conta que você fez: o que custa um ano sem enxergar o funil? Um contrato paga a implantação e meses de plano.' },
-    { o: '"Vou pensar."', r: 'O que exatamente você quer pensar? Se for o preço ou o tempo, a gente resolve agora.' },
-  ]
-  return (
-    <Tela claro>
-      <Rotulo claro>Objeções frequentes</Rotulo>
-      <div className="flex flex-col gap-2.5 mt-1">
-        {obj.map((x, i) => (
-          <motion.div key={x.o} {...sobe(0.08 + i * 0.06)} className="grid gap-6 rounded-2xl px-7 py-3.5"
-            style={{ gridTemplateColumns: '390px 1fr', background: ROSA, borderLeft: `4px solid ${CEREJA}` }}>
-            <span className="text-[20px] font-extrabold" style={{ color: CEREJA }}>{x.o}</span>
-            <span className="text-[18px] leading-snug" style={{ color: TEXTO }}>{x.r}</span>
-          </motion.div>
-        ))}
-      </div>
-    </Tela>
-  )
-}
-
-
 function Cta() {
   const passos = ['Escolher o plano', 'Agendar a implantação', 'Aprovar a primeira campanha']
   return (
@@ -665,20 +313,133 @@ function Cta() {
   )
 }
 
+function Dores() {
+  const dores = [
+    { n: '01', t: 'Indicação não tem calendário', d: 'Mês cheio, mês vazio. Você não escolhe quando o próximo cliente chega.' },
+    { n: '02', t: 'Relatório sem contrato', d: 'Cliques, alcance e impressões. A coluna que paga o aluguel nunca aparece.' },
+    { n: '03', t: 'Contato pago e perdido', d: 'O lead chamou às 14h, a resposta saiu às 19h. Ele já tinha fechado com outro.' },
+  ]
+  return (
+    <Tela claro>
+      <Rotulo claro>O que trava o escritório</Rotulo>
+      <Titulo>Quase todo escritório cresce <Destaque>no escuro</Destaque>.</Titulo>
+      <div className="grid grid-cols-3 gap-6 mt-10">
+        {dores.map((x, i) => (
+          <motion.div key={x.n} {...sobe(0.15 + i * 0.1)} className="rounded-2xl p-7" style={{ background: ROSA }}>
+            <div className="text-[15px] font-extrabold" style={{ color: CEREJA }}>{x.n}</div>
+            <div className="text-[26px] font-extrabold mt-2 leading-tight">{x.t}</div>
+            <p className="text-[18px] leading-relaxed mt-3" style={{ color: TEXTO }}>{x.d}</p>
+          </motion.div>
+        ))}
+      </div>
+      <motion.div {...sobe(0.5)} className="flex items-center gap-5 mt-8">
+        <span className="text-[56px] font-extrabold" style={{ color: CEREJA, letterSpacing: '-2px', lineHeight: 1 }}>74%</span>
+        <span className="text-[18px] leading-snug" style={{ color: TEXTO, maxWidth: 640 }}>
+          da perda no funil do escritório piloto estava no atendimento, não no anúncio.
+          <span style={{ color: APAGADO }}> Dado de um escritório, não é média de mercado.</span>
+        </span>
+      </motion.div>
+    </Tela>
+  )
+}
+
+function Solucao() {
+  const fases = ['Anúncio', 'Lead', 'Qualificado', 'Consulta', 'Contrato']
+  const garantias = [
+    { t: 'Custo de cada contrato', d: 'Não de cada clique. De cada cliente que assinou.' },
+    { t: 'Nenhum contato perdido', d: 'Cada lead com origem, fase e próximo passo.' },
+    { t: 'Você no comando', d: 'Conta no seu nome e nada muda sem a sua confirmação.' },
+  ]
+  return (
+    <Tela claro>
+      <Rotulo claro>A solução</Rotulo>
+      <Titulo tamanho={50}>Do lead ao cliente, <Destaque>em um só lugar</Destaque>.</Titulo>
+      <div className="flex items-center gap-3 mt-9">
+        {fases.map((f, i) => (
+          <motion.div key={f} {...sobe(0.15 + i * 0.07)} className="flex items-center gap-3 flex-1">
+            <div className="flex-1 rounded-2xl py-4 text-center text-[21px] font-extrabold"
+              style={{ background: i === fases.length - 1 ? CEREJA : ROSA, color: i === fases.length - 1 ? BRANCO : GRAFITE }}>{f}</div>
+            {i < fases.length - 1 && <span className="text-[24px] font-bold" style={{ color: CEREJA }}>›</span>}
+          </motion.div>
+        ))}
+      </div>
+      <div className="grid grid-cols-3 gap-5 mt-6">
+        {garantias.map((g, i) => (
+          <motion.div key={g.t} {...sobe(0.5 + i * 0.1)} className="rounded-2xl p-6" style={{ border: `2px solid ${CINZA}` }}>
+            <div className="text-[14px] font-extrabold" style={{ color: CEREJA }}>CRITÉRIO {i + 1} ✓</div>
+            <div className="text-[23px] font-extrabold mt-1">{g.t}</div>
+            <p className="text-[17px] leading-relaxed mt-1" style={{ color: TEXTO }}>{g.d}</p>
+          </motion.div>
+        ))}
+      </div>
+      <motion.p {...sobe(0.85)} className="text-[17px] mt-5 font-semibold" style={{ color: TEXTO }}>
+        <span style={{ color: CEREJA }}>Não prometemos clientes.</span> Textos checados pelo Provimento 205. Mostramos de onde os clientes vêm e quanto custam.
+      </motion.p>
+    </Tela>
+  )
+}
+
+const PLANOS = [
+  { nome: 'Essencial', preco: 347, para: 'Começando a receber clientes pela internet', itens: ['Sistema completo', '50 perguntas e 5 planos de campanha/mês', 'Suporte pelo WhatsApp'] },
+  { nome: 'Profissional', preco: 497, para: 'Já anuncia e quer crescer com método', destaque: true, itens: ['Sistema completo', '200 perguntas e 20 planos de campanha/mês', 'Suporte prioritário'] },
+  { nome: 'Avançado', preco: 897, para: 'Quer um especialista olhando junto', itens: ['Sistema completo', '400 perguntas e 40 planos de campanha/mês', 'Reunião mensal de 30 min com especialista'] },
+]
+
+function Investimento() {
+  const setup = ['Google Ads conectado e revisado', 'CRM com as áreas e fases do escritório', 'Primeira campanha estruturada', 'Equipe treinada']
+  return (
+    <Tela claro>
+      <Rotulo claro>Investimento</Rotulo>
+      <motion.div {...sobe(0.05)} className="rounded-2xl px-7 py-5 flex items-center gap-8" style={{ background: GRAFITE, color: BRANCO }}>
+        <div className="flex-shrink-0">
+          <div className="text-[13px] font-bold uppercase tracking-widest" style={{ color: ROSA }}>Implantação · pagamento único</div>
+          <div className="text-[40px] font-extrabold" style={{ letterSpacing: '-1.5px' }}>R$ 997</div>
+        </div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 flex-1">
+          {setup.map(s => (
+            <div key={s} className="flex gap-2 text-[16px]"><span style={{ color: CEREJA }}>✓</span><span>{s}</span></div>
+          ))}
+        </div>
+      </motion.div>
+      <div className="grid grid-cols-3 gap-5 mt-5">
+        {PLANOS.map((p, i) => (
+          <motion.div key={p.nome} {...sobe(0.15 + i * 0.1)} className="rounded-2xl p-6 flex flex-col"
+            style={{ background: p.destaque ? CEREJA : BRANCO, color: p.destaque ? BRANCO : GRAFITE, border: `2px solid ${p.destaque ? CEREJA : CINZA}` }}>
+            <div className="flex items-center gap-2">
+              <span className="text-[24px] font-extrabold">{p.nome}</span>
+              {p.destaque && <span className="text-[10px] font-extrabold uppercase tracking-widest px-2 py-1 rounded-full" style={{ background: BRANCO, color: CEREJA }}>Recomendado</span>}
+            </div>
+            <div className="text-[14px] mt-1" style={{ color: p.destaque ? ROSA : TEXTO }}>{p.para}</div>
+            <div className="mt-3 flex items-baseline gap-1">
+              <span className="text-[17px] font-bold">12x de R$</span>
+              <span className="text-[46px] font-extrabold" style={{ letterSpacing: '-2px', color: p.destaque ? BRANCO : CEREJA }}>{p.preco}</span>
+            </div>
+            <div className="text-[14px] font-semibold" style={{ color: p.destaque ? ROSA : APAGADO }}>Valor do plano: {real(p.preco * 12)}</div>
+            <div className="flex flex-col gap-1.5 mt-4">
+              {p.itens.map(it => (
+                <div key={it} className="flex gap-2 text-[15px] leading-snug">
+                  <span style={{ color: p.destaque ? BRANCO : CEREJA }}>✓</span><span>{it}</span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        ))}
+      </div>
+      <motion.p {...sobe(0.5)} className="text-[14px] mt-4 text-center" style={{ color: APAGADO }}>
+        A verba de anúncio é paga direto ao Google, fora do plano.
+      </motion.p>
+    </Tela>
+  )
+}
+
 export const JURISALES_PITCH_SLIDES = [
   { id: 'js01', label: 'Capa', C: modo('capa', Capa) },
-  { id: 'js02', label: 'S · Situação', C: modo('situacao', Situacao) },
-  { id: 'js03', label: 'P · Indicação', C: modo('indicacao', Indicacao) },
-  { id: 'js04', label: 'P · Relatório', C: modo('relatorio', Relatorio) },
-  { id: 'js05', label: 'P · WhatsApp', C: modo('whatsapp', Whatsapp) },
-  { id: 'js06', label: 'I · Calculadora', C: modo('calculadora', Calculadora) },
-  { id: 'js07', label: 'I · Inimigo', C: modo('inimigo', Inimigo) },
-  { id: 'js08', label: 'N · Necessidade', C: modo('necessidade', Necessidade) },
-  { id: 'js09', label: 'Solução', C: modo('produto', Produto) },
-  { id: 'js10', label: 'Controle', C: modo('controle', Controle) },
-  { id: 'js11', label: 'Ancoragem', C: modo('ancora', Ancora) },
-  { id: 'js12', label: 'Entregas', C: modo('entregas', Entregas) },
-  { id: 'js13', label: 'Investimento', C: modo('investimento', Investimento) },
-  { id: 'js14', label: 'Objeções', C: modo('objecoes', Objecoes) },
-  { id: 'js15', label: 'Fechamento', C: modo('cta', Cta) },
+  { id: 'js02', label: 'Dores', C: modo('dores', Dores) },
+  { id: 'js03', label: 'Calculadora', C: modo('calculadora', Calculadora) },
+  { id: 'js04', label: 'Inimigo comum', C: modo('inimigo', Inimigo) },
+  { id: 'js05', label: 'Necessidade', C: modo('necessidade', Necessidade) },
+  { id: 'js06', label: 'Solução', C: modo('solucao', Solucao) },
+  { id: 'js07', label: 'Valor', C: modo('ancora', Ancora) },
+  { id: 'js08', label: 'Investimento', C: modo('investimento', Investimento) },
+  { id: 'js09', label: 'Fechamento', C: modo('cta', Cta) },
 ]
