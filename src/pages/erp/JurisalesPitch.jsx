@@ -81,7 +81,7 @@ const ROTEIRO = {
     etapa: 'Investimento', tempo: '3 min', foco: 'Indicar um plano e falar o preço com segurança',
     falas: [
       '"O sistema é o mesmo nos três. Muda quanto você usa a inteligência e quanto acompanhamento tem."',
-      '"Pelo que você me contou, o [plano] faz sentido. Implantação única de R$ 997 e 12x de R$ [parcela]."',
+      '"Pelo que você me contou, o [plano] faz sentido. São 12x de R$ [parcela], mais a implantação única de R$ 897."',
     ],
     exec: ['Autônomo começando: Essencial. Já anuncia: Profissional. Quer alguém olhando junto: Avançado.', 'Fale o preço e pare de falar.'],
   },
@@ -388,22 +388,11 @@ const PLANOS = [
 ]
 
 function Investimento() {
-  const setup = ['Google Ads conectado e revisado', 'CRM com as áreas e fases do escritório', 'Primeira campanha estruturada', 'Equipe treinada']
+  const setup = ['Google Ads conectado', 'CRM configurado', 'Primeira campanha estruturada', 'Equipe treinada']
   return (
     <Tela claro>
       <Rotulo claro>Investimento</Rotulo>
-      <motion.div {...sobe(0.05)} className="rounded-2xl px-7 py-5 flex items-center gap-8" style={{ background: GRAFITE, color: BRANCO }}>
-        <div className="flex-shrink-0">
-          <div className="text-[13px] font-bold uppercase tracking-widest" style={{ color: ROSA }}>Implantação · pagamento único</div>
-          <div className="text-[40px] font-extrabold" style={{ letterSpacing: '-1.5px' }}>R$ 997</div>
-        </div>
-        <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 flex-1">
-          {setup.map(s => (
-            <div key={s} className="flex gap-2 text-[16px]"><span style={{ color: CEREJA }}>✓</span><span>{s}</span></div>
-          ))}
-        </div>
-      </motion.div>
-      <div className="grid grid-cols-3 gap-5 mt-5">
+      <div className="grid grid-cols-3 gap-5 mt-2">
         {PLANOS.map((p, i) => (
           <motion.div key={p.nome} {...sobe(0.15 + i * 0.1)} className="rounded-2xl p-6 flex flex-col"
             style={{ background: p.destaque ? CEREJA : BRANCO, color: p.destaque ? BRANCO : GRAFITE, border: `2px solid ${p.destaque ? CEREJA : CINZA}` }}>
@@ -427,7 +416,13 @@ function Investimento() {
           </motion.div>
         ))}
       </div>
-      <motion.p {...sobe(0.5)} className="text-[15px] mt-4 text-center" style={{ color: TEXTO }}>
+      <motion.div {...sobe(0.5)} className="rounded-xl px-6 py-3.5 mt-5 flex items-center gap-6" style={{ background: ROSA }}>
+        <span className="text-[16px] whitespace-nowrap" style={{ color: TEXTO }}>
+          <b style={{ color: GRAFITE }}>+ Implantação R$ 897</b> · pagamento único
+        </span>
+        <span className="text-[15px]" style={{ color: TEXTO }}>{setup.join(' · ')}</span>
+      </motion.div>
+      <motion.p {...sobe(0.6)} className="text-[15px] mt-3 text-center" style={{ color: TEXTO }}>
         A verba de anúncio é paga direto ao Google, fora do plano.
       </motion.p>
     </Tela>
