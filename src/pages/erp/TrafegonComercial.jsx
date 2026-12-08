@@ -3029,6 +3029,7 @@ const ESPACOS_BASE = [
         value: 'palestras', label: '🎤 Apresentações',
         subs: [
           { value: 'jurisales-pitch', label: '⚖️ Jurisales · Pitch de vendas' },
+          { value: 'jurisales-roteiro', label: '🎙️ Jurisales · Roteiro do vendedor' },
           { value: 'impl-apres',   label: '⚖️ Implementação Comercial' },
           { value: 'palestra-caf', label: '⚖️ Palestra CAF' },
           { value: 'bonus-gads',   label: '🎁 Bônus Google Ads' },
@@ -3142,11 +3143,12 @@ export default function TrafegonComercial() {
           )}
           {view === 'jurisales-pitch' && (
             <div className="flex flex-col" style={{ height: 'calc(100vh - 240px)', minHeight: 420 }}>
-              <Slideshow slides={JURISALES_PITCH_SLIDES} accentColor="#B5122B" responsive
-                modeOptions={[
-                  { value: 'slide',   label: '🎬 Slides' },
-                  { value: 'roteiro', label: '🎙️ Roteiro do vendedor' },
-                ]} />
+              <Slideshow slides={JURISALES_PITCH_SLIDES} accentColor="#B5122B" fixedMode="slide" responsive fillWidth />
+            </div>
+          )}
+          {view === 'jurisales-roteiro' && (
+            <div className="flex flex-col" style={{ height: 'calc(100vh - 240px)', minHeight: 420 }}>
+              <Slideshow slides={JURISALES_PITCH_SLIDES} accentColor="#B5122B" fixedMode="roteiro" responsive />
             </div>
           )}
           {view === 'impl-apres' && (
