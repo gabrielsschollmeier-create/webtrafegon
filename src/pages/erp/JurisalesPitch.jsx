@@ -167,9 +167,6 @@ function Capa() {
         style={{ fontSize: 64, lineHeight: 1.05, letterSpacing: '-2px', maxWidth: 980 }}>
         Quanto custa para o seu escritório <Destaque escuro>depender de indicação?</Destaque>
       </motion.h1>
-      <motion.p {...sobe(0.3)} className="mt-6 text-[24px]" style={{ color: CINZA, maxWidth: 820 }}>
-        Uma conversa de 20 minutos sobre de onde vêm os seus clientes e quanto cada um custa.
-      </motion.p>
     </div>
   )
 }
