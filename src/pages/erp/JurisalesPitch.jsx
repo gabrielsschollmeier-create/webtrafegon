@@ -129,7 +129,7 @@ function Tela({ claro, children }) {
       <div className="flex-1 flex flex-col justify-center pb-10">{children}</div>
       <div className="absolute left-20 right-20 bottom-7 flex items-center justify-between">
         <img src={claro ? '/jurisales-logo-cereja.png' : '/jurisales-logo-branco.png'} alt="Jurisales" style={{ height: 32 }} />
-        <span className="text-[13px] font-semibold tracking-widest uppercase" style={{ color: claro ? APAGADO : '#77777F' }}>jurisales.com.br</span>
+        <span className="text-[13px] font-semibold tracking-widest uppercase" style={{ color: claro ? TEXTO : APAGADO }}>jurisales.com.br</span>
       </div>
     </div>
   )
@@ -150,7 +150,9 @@ function Titulo({ children, tamanho = 54 }) {
     </motion.h2>
   )
 }
-const Destaque = ({ children }) => <span style={{ color: CEREJA }}>{children}</span>
+const Destaque = ({ children, escuro }) => escuro
+  ? <span style={{ color: BRANCO, background: CEREJA, padding: '0 0.16em', borderRadius: 8, boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone' }}>{children}</span>
+  : <span style={{ color: CEREJA }}>{children}</span>
 function modo(id, C) {
   return function Slide({ mode }) {
     return mode === 'roteiro' ? <Roteiro id={id} /> : <C />
@@ -163,7 +165,7 @@ function Capa() {
       <motion.img {...sobe()} src="/jurisales-logo-branco.png" alt="Jurisales" style={{ height: 120, width: 'auto', alignSelf: 'flex-start' }} />
       <motion.h1 {...sobe(0.15)} className="font-extrabold mt-14"
         style={{ fontSize: 64, lineHeight: 1.05, letterSpacing: '-2px', maxWidth: 980 }}>
-        Quanto custa para o seu escritório <Destaque>depender de indicação?</Destaque>
+        Quanto custa para o seu escritório <Destaque escuro>depender de indicação?</Destaque>
       </motion.h1>
       <motion.p {...sobe(0.3)} className="mt-6 text-[24px]" style={{ color: CINZA, maxWidth: 820 }}>
         Uma conversa de 20 minutos sobre de onde vêm os seus clientes e quanto cada um custa.
@@ -190,7 +192,7 @@ function Calculadora() {
   return (
     <Tela>
       <Rotulo>Implicação · faça a conta com os seus números</Rotulo>
-      <Titulo tamanho={46}>Quanto custa, por ano, <Destaque>não enxergar o funil?</Destaque></Titulo>
+      <Titulo tamanho={46}>Quanto custa, por ano, <Destaque escuro>não enxergar o funil?</Destaque></Titulo>
       <div className="flex gap-5 mt-10">
         <Passo rotulo="Valor médio de um contrato" valor={real(honorario)}
           menos={() => setHonorario(v => Math.max(500, v - 500))} mais={() => setHonorario(v => v + 500)} />
@@ -202,7 +204,7 @@ function Calculadora() {
             className="text-[56px] font-extrabold mt-1" style={{ letterSpacing: '-2px' }}>{real(anual)}</motion.div>
         </div>
       </div>
-      <motion.p {...sobe(0.3)} className="text-[14px] mt-6" style={{ color: APAGADO }}>
+      <motion.p {...sobe(0.3)} className="text-[15px] mt-6" style={{ color: CINZA }}>
         Simulação com os números informados pelo próprio escritório. Não é previsão de resultado.
       </motion.p>
     </Tela>
@@ -267,7 +269,7 @@ function Ancora() {
   return (
     <Tela>
       <Rotulo>Antes do preço, a régua</Rotulo>
-      <Titulo tamanho={46}>Compare com o que você perde, <Destaque>não com zero.</Destaque></Titulo>
+      <Titulo tamanho={46}>Compare com o que você perde, <Destaque escuro>não com zero.</Destaque></Titulo>
       <div className="flex flex-col gap-6 mt-12">
         {barras.map((b, i) => (
           <div key={b.t}>
@@ -283,9 +285,9 @@ function Ancora() {
         ))}
       </div>
       <motion.p {...sobe(0.9)} className="text-[22px] mt-10 font-semibold">
-        Um único contrato médio paga <Destaque>a implantação e 4 parcelas</Destaque> do plano Profissional.
+        Um único contrato médio paga <Destaque escuro>a implantação e 4 parcelas</Destaque> do plano Profissional.
       </motion.p>
-      <motion.p {...sobe(1)} className="text-[14px] mt-2" style={{ color: APAGADO }}>
+      <motion.p {...sobe(1)} className="text-[15px] mt-2" style={{ color: CINZA }}>
         Valores de referência. Use o valor de contrato que o cliente informou na calculadora.
       </motion.p>
     </Tela>
@@ -298,7 +300,7 @@ function Cta() {
       style={{ ...FONTE, color: BRANCO, background: `radial-gradient(circle at 50% 50%, ${CEREJA}30 0, transparent 55%), ${GRAFITE}` }}>
       <motion.img {...sobe()} src="/jurisales-logo-branco.png" alt="Jurisales" style={{ height: 76, width: 'auto' }} />
       <motion.h2 {...sobe(0.15)} className="font-extrabold mt-10" style={{ fontSize: 54, lineHeight: 1.08, letterSpacing: '-2px', maxWidth: 1000 }}>
-        Comece a enxergar <Destaque>quanto custa cada cliente</Destaque> do seu escritório.
+        Comece a enxergar <Destaque escuro>quanto custa cada cliente</Destaque> do seu escritório.
       </motion.h2>
       <div className="flex gap-4 mt-12">
         {passos.map((p, i) => (
@@ -336,7 +338,7 @@ function Dores() {
         <span className="text-[56px] font-extrabold" style={{ color: CEREJA, letterSpacing: '-2px', lineHeight: 1 }}>74%</span>
         <span className="text-[18px] leading-snug" style={{ color: TEXTO, maxWidth: 640 }}>
           da perda no funil do escritório piloto estava no atendimento, não no anúncio.
-          <span style={{ color: APAGADO }}> Dado de um escritório, não é média de mercado.</span>
+          <span style={{ color: TEXTO, fontWeight: 600 }}> Dado de um escritório, não é média de mercado.</span>
         </span>
       </motion.div>
     </Tela>
@@ -414,7 +416,7 @@ function Investimento() {
               <span className="text-[17px] font-bold">12x de R$</span>
               <span className="text-[46px] font-extrabold" style={{ letterSpacing: '-2px', color: p.destaque ? BRANCO : CEREJA }}>{p.preco}</span>
             </div>
-            <div className="text-[14px] font-semibold" style={{ color: p.destaque ? ROSA : APAGADO }}>Valor do plano: {real(p.preco * 12)}</div>
+            <div className="text-[14px] font-semibold" style={{ color: p.destaque ? ROSA : TEXTO }}>Valor do plano: {real(p.preco * 12)}</div>
             <div className="flex flex-col gap-1.5 mt-4">
               {p.itens.map(it => (
                 <div key={it} className="flex gap-2 text-[15px] leading-snug">
@@ -425,7 +427,7 @@ function Investimento() {
           </motion.div>
         ))}
       </div>
-      <motion.p {...sobe(0.5)} className="text-[14px] mt-4 text-center" style={{ color: APAGADO }}>
+      <motion.p {...sobe(0.5)} className="text-[15px] mt-4 text-center" style={{ color: TEXTO }}>
         A verba de anúncio é paga direto ao Google, fora do plano.
       </motion.p>
     </Tela>
