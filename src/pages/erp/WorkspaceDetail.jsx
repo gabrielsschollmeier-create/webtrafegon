@@ -24,6 +24,7 @@ const CacarolaResultadosTri    = lazy(() => import('./CacarolaResultadosTri'))
 const CacarolaTrimestre1       = lazy(() => import('./CacarolaTrimestre1'))
 const CacarolaTrimestre2       = lazy(() => import('./CacarolaTrimestre2'))
 const CacarolaTrimestre4       = lazy(() => import('./CacarolaTrimestre4'))
+const CacarolaAno              = lazy(() => import('./CacarolaAno'))
 const KamyResultados           = lazy(() => import('./KamyResultados'))
 const KamyResultados2026        = lazy(() => import('./KamyResultados2026'))
 const ArarasturResultados      = lazy(() => import('./ArarasturResultados'))
@@ -281,8 +282,8 @@ const TABS_CASA_CONSTRUTOR         = ['Visão Geral', 'Linha do Tempo', 'Tráfeg
 const TABS_AGENCIA  = ['Visão Geral', 'Linha do Tempo', '📊 Marketing', '🤝 Comercial']
 const TABS_KAMY     = ['Visão Geral', '📊 Resultados 2026', '🧠 Estratégia']
 const TABS_CLIENT_KAMY = ['Visão Geral', '📊 Resultados 2026', '🧠 Estratégia']
-const TABS_CACAROLA        = ['Visão Geral', 'Linha do Tempo', 'Tráfego', '🧠 Projeção de Mídia', '📊 Trimestre 1', '📊 Trimestre 2', '📊 Trimestre 3', '📊 Trimestre 4 · em andamento']
-const TABS_CLIENT_CACAROLA = ['🧠 Projeção de Mídia', '📊 Trimestre 1', '📊 Trimestre 2', '📊 Trimestre 3', '📊 Trimestre 4 · em andamento']
+const TABS_CACAROLA        = ['Visão Geral', 'Linha do Tempo', 'Tráfego', '📈 Visão geral 2026', '📊 Trimestre 1', '📊 Trimestre 2', '📊 Trimestre 3', '📊 Trimestre 4 · em andamento']
+const TABS_CLIENT_CACAROLA = ['📈 Visão geral 2026', '📊 Trimestre 1', '📊 Trimestre 2', '📊 Trimestre 3', '📊 Trimestre 4 · em andamento']
 const TABS_DESTRAVA        = ['Visão Geral', 'Linha do Tempo', 'Tráfego', '🔓 Destrava', '📚 Apresentação']
 const TABS_CLIENT_DESTRAVA = ['🏆 Desafio', '📚 Apresentação']
 const TABS_LENERGY  = ['Visão Geral', 'Linha do Tempo', 'Tráfego', '📋 Atendimento']
@@ -3379,6 +3380,14 @@ export default function WorkspaceDetail({ clientUser, onLogout }) {
           {tab === '📋 Atendimento' && isLenergy && (
             <motion.div key="lenergy-atendimento" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
               <LenergyAtendimento color={client.color} />
+            </motion.div>
+          )}
+
+          {tab === '📈 Visão geral 2026' && (isCacarola || isCacarolaClient) && (
+            <motion.div key="cacarola-ano" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+              className="p-4 lg:p-8"
+            >
+              <CacarolaAno color={client.color} />
             </motion.div>
           )}
 
