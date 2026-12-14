@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Tv, Smartphone, MapPin, Users, Sparkles, MonitorPlay as Youtube, ThumbsUp as Facebook,
-  LayoutGrid, Trophy, Heart, Wallet, Clock, Repeat, Eye, ChefHat, HelpCircle,
+  LayoutGrid, Trophy, Heart, Wallet, Clock, Repeat, Eye, ChefHat, HelpCircle, Play,
 } from 'lucide-react'
 
 export const YT = '#e11d48'
@@ -107,7 +107,27 @@ export function Kpi({ label, valor, sub, dica, cor, destaque = false }) {
   )
 }
 
-export function Barra({ label, valor, max = 100, cor, sufixo = '%', sub, delay = 0, forte = false }) {
+export function Miniatura({ thumb }) {
+  return (
+    <a href={thumb.href} target="_blank" rel="noopener noreferrer" title="Ver o criativo"
+      className="relative w-11 h-11 shrink-0 rounded-lg overflow-hidden bg-slate-100 ring-1 ring-slate-200 hover:ring-2 hover:ring-slate-400 transition flex items-center justify-center">
+      {thumb.src
+        ? <img src={thumb.src} alt="" loading="lazy" className="w-full h-full object-cover" />
+        : <Play size={16} className="text-slate-400" />}
+      {thumb.src && <span className="absolute inset-0 flex items-center justify-center bg-black/15"><Play size={13} className="text-white drop-shadow" fill="white" /></span>}
+    </a>
+  )
+}
+
+export function Barra({ label, valor, max = 100, cor, sufixo = '%', sub, delay = 0, forte = false, thumb }) {
+  if (thumb) {
+    return (
+      <div className="flex items-center gap-3">
+        <Miniatura thumb={thumb} />
+        <div className="flex-1 min-w-0"><Barra label={label} valor={valor} max={max} cor={cor} sufixo={sufixo} sub={sub} delay={delay} forte={forte} /></div>
+      </div>
+    )
+  }
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3 mb-1.5">
@@ -321,13 +341,13 @@ function YouTubeAba() {
 
 function MetaAba() {
   const criativos = [
-    { n: 'Vídeo "Três famílias"', verba: 4.6, eng: 63, obs: 'Melhor resultado num grupo de SC: 70,7%' },
-    { n: 'Vídeo "Ismael"', verba: 1.5, eng: 52 },
-    { n: 'Vídeo de lançamento "Dose dupla"', verba: 2.4, eng: 50 },
-    { n: 'Vídeo "Família Cardoso"', verba: 52.8, eng: 50 },
-    { n: 'Vídeo "Marcelo"', verba: 1.3, eng: 39, obs: 'só em Florianópolis' },
-    { n: 'Filme institucional "A Origem do Amor"', verba: 30.9, eng: 36 },
-    { n: 'Vídeo "Ésio"', verba: 3.2, eng: 35, obs: 'só em Florianópolis' },
+    { n: 'Vídeo "Três famílias"', verba: 4.6, eng: 63, obs: 'Melhor resultado num grupo de SC: 70,7%', thumb: { href: 'https://www.facebook.com/103072508243465_1460156396132772' } },
+    { n: 'Vídeo "Ismael"', verba: 1.5, eng: 52, thumb: { src: '/criativos/cacarola/ismael.jpg', href: 'https://www.facebook.com/103072508243465_1105071555541411' } },
+    { n: 'Vídeo de lançamento "Dose dupla"', verba: 2.4, eng: 50, thumb: { src: '/criativos/cacarola/dose-dupla.jpg', href: 'https://www.facebook.com/103072508243465_1412274457671479' } },
+    { n: 'Vídeo "Família Cardoso"', verba: 52.8, eng: 50, thumb: { href: 'https://www.facebook.com/103072508243465_1368759188605827' } },
+    { n: 'Vídeo "Marcelo"', verba: 1.3, eng: 39, obs: 'só em Florianópolis', thumb: { src: '/criativos/cacarola/marcelo.jpg', href: 'https://www.facebook.com/103072508243465_2490857771402863' } },
+    { n: 'Filme institucional "A Origem do Amor"', verba: 30.9, eng: 36, thumb: { src: '/criativos/cacarola/origem-do-amor.jpg', href: 'https://www.facebook.com/103072508243465_1439545048193907' } },
+    { n: 'Vídeo "Ésio"', verba: 3.2, eng: 35, obs: 'só em Florianópolis', thumb: { src: '/criativos/cacarola/esio.jpg', href: 'https://www.facebook.com/103072508243465_1413027947010207' } },
   ]
   return (
     <div className="flex flex-col gap-5">
@@ -369,7 +389,7 @@ function MetaAba() {
           <div className="flex flex-col gap-4">
             {criativos.map((c, i) => (
               <div key={c.n} className="grid grid-cols-1 sm:grid-cols-[1fr_120px] gap-x-4 gap-y-1 items-center">
-                <Barra label={c.n} valor={c.eng} max={70} cor={META} sub={c.obs} delay={i * 0.06} forte={i === 0} />
+                <Barra label={c.n} valor={c.eng} max={70} cor={META} sub={c.obs} delay={i * 0.06} forte={i === 0} thumb={c.thumb} />
                 <div className="sm:text-right">
                   <span className="text-[11px] text-muted">verba </span>
                   <span className={`text-sm font-black tabular-nums ${c.verba > 20 ? 'text-text' : 'text-slate-500'}`}>{String(c.verba).replace('.', ',')}%</span>

@@ -203,13 +203,13 @@ function YouTubeAba() {
 
 function MetaAba() {
   const criativos = [
-    { n: 'Vídeo "Três famílias"', verba: 16.2, eng: 61, obs: 'Em SC: 62%' },
-    { n: 'Vídeo de lançamento "Dose dupla"', verba: 24.3, eng: 47 },
-    { n: 'Vídeo "Família Cardoso"', verba: 9.9, eng: 45 },
-    { n: 'Vídeo "Origem do nosso amor"', verba: 2.4, eng: 41 },
-    { n: 'Vídeo "Marcelo"', verba: 3.4, eng: 38, obs: 'só em Florianópolis' },
-    { n: 'Filme institucional "A Origem do Amor"', verba: 37.8, eng: 33 },
-    { n: 'Vídeo "Ésio"', verba: 2.7, eng: 32, obs: 'só em Florianópolis' },
+    { n: 'Vídeo "Três famílias"', verba: 16.2, eng: 61, obs: 'Em SC: 62%', thumb: { href: 'https://www.facebook.com/103072508243465_1460156396132772' } },
+    { n: 'Vídeo de lançamento "Dose dupla"', verba: 24.3, eng: 47, thumb: { src: '/criativos/cacarola/dose-dupla.jpg', href: 'https://www.facebook.com/103072508243465_1412274457671479' } },
+    { n: 'Vídeo "Família Cardoso"', verba: 9.9, eng: 45, thumb: { href: 'https://www.facebook.com/103072508243465_1368759188605827' } },
+    { n: 'Vídeo "Origem do nosso amor"', verba: 2.4, eng: 41, thumb: { href: 'https://www.facebook.com/103072508243465_1446210104194068' } },
+    { n: 'Vídeo "Marcelo"', verba: 3.4, eng: 38, obs: 'só em Florianópolis', thumb: { src: '/criativos/cacarola/marcelo.jpg', href: 'https://www.facebook.com/103072508243465_2490857771402863' } },
+    { n: 'Filme institucional "A Origem do Amor"', verba: 37.8, eng: 33, thumb: { src: '/criativos/cacarola/origem-do-amor.jpg', href: 'https://www.facebook.com/103072508243465_1439545048193907' } },
+    { n: 'Vídeo "Ésio"', verba: 2.7, eng: 32, obs: 'só em Florianópolis', thumb: { src: '/criativos/cacarola/esio.jpg', href: 'https://www.facebook.com/103072508243465_1413027947010207' } },
   ]
   return (
     <div className="flex flex-col gap-5">
@@ -251,7 +251,7 @@ function MetaAba() {
           <div className="flex flex-col gap-4">
             {criativos.map((c, i) => (
               <div key={c.n} className="grid grid-cols-1 sm:grid-cols-[1fr_120px] gap-x-4 gap-y-1 items-center">
-                <Barra label={c.n} valor={c.eng} max={70} cor={META} sub={c.obs} delay={i * 0.06} forte={i === 0} />
+                <Barra label={c.n} valor={c.eng} max={70} cor={META} sub={c.obs} delay={i * 0.06} forte={i === 0} thumb={c.thumb} />
                 <div className="sm:text-right">
                   <span className="text-[11px] text-muted">verba </span>
                   <span className={`text-sm font-black tabular-nums ${c.verba > 20 ? 'text-text' : 'text-slate-500'}`}>{String(c.verba).replace('.', ',')}%</span>
@@ -315,9 +315,9 @@ function MetaAba() {
         <div className="h-px bg-slate-100 my-4" />
         <p className="text-[11px] font-bold uppercase tracking-wider text-muted mb-3">Remarketing · engajamento por criativo</p>
         <div className="flex flex-col gap-3">
-          <Barra label='Vídeo "Algo novo está chegando"' valor={57.2} max={60} cor={META} forte />
-          <Barra label='Vídeo "Ver o bolo crescer no forno" · 54% da verba' valor={38.3} max={60} cor={META} />
-          <Barra label='Vídeo "Toda grande receita começa por uma boa escolha"' valor={36.3} max={60} cor={META} />
+          <Barra label='Vídeo "Algo novo está chegando"' valor={57.2} max={60} cor={META} forte thumb={{ src: '/criativos/cacarola/dose-dupla.jpg', href: 'https://www.facebook.com/103072508243465_1412274457671479' }} />
+          <Barra label='Vídeo "Ver o bolo crescer no forno" · 54% da verba' valor={38.3} max={60} cor={META} thumb={{ src: '/criativos/cacarola/bolo-crescer.jpg', href: 'https://www.facebook.com/103072508243465_1810562037061195' }} />
+          <Barra label='Vídeo "Toda grande receita começa por uma boa escolha"' valor={36.3} max={60} cor={META} thumb={{ src: '/criativos/cacarola/grande-receita.jpg', href: 'https://www.facebook.com/103072508243465_1365902645754647' }} />
         </div>
       </Painel>
 
