@@ -14,6 +14,7 @@ import { SEED_KNOWLEDGE } from '../data/knowledge-seeds'
 const DataContext = createContext(null)
 
 // Mapeamento de IDs com tipo de serviço customizado — usado em loadAll e fetchClients
+const CLIENT_LOGO_FALLBACK = { cacarola: '/logos/cacarola.png' }
 const CLIENT_SUBTYPE_OVERRIDES = {
   agencia:         'recorrente',
   dsorrir:         'destrava_digital',
@@ -172,7 +173,7 @@ export function DataProvider({ children }) {
         niche:        c.niche,
         clientType:   CLIENT_SUBTYPE_OVERRIDES[c.id] || c.client_type || 'recorrente',
         driveUrl:     c.drive_url || cachedClientsMap[c.id]?.driveUrl || '',
-        logoUrl:      c.logo_url  || cachedClientsMap[c.id]?.logoUrl  || '',
+        logoUrl:      c.logo_url  || cachedClientsMap[c.id]?.logoUrl  || CLIENT_LOGO_FALLBACK[c.id] || '',
         googleAdsId:  c.google_ads_id || cachedClientsMap[c.id]?.googleAdsId || '',
       }))
 
@@ -449,7 +450,7 @@ export function DataProvider({ children }) {
         niche:        c.niche,
         clientType:   CLIENT_SUBTYPE_OVERRIDES[c.id] || c.client_type || 'recorrente',
         driveUrl:     c.drive_url  || '',
-        logoUrl:      c.logo_url   || '',
+        logoUrl:      c.logo_url   || CLIENT_LOGO_FALLBACK[c.id] || '',
         googleAdsId:  c.google_ads_id || '',
       }))
       setErpClients(prev => {

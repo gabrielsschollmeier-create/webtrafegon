@@ -472,7 +472,7 @@ function RegioesAba({ cor }) {
   )
 }
 
-export function TopoResultados({ color, eyebrow, titulo, objetivo, chips, investimento, kpis }) {
+export function TopoResultados({ color, eyebrow, titulo, objetivo, chips, investimento, kpis, logo = '/logos/cacarola.png' }) {
   return (
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}
         className="relative z-10 rounded-3xl text-white"
@@ -483,7 +483,9 @@ export function TopoResultados({ color, eyebrow, titulo, objetivo, chips, invest
         </div>
         <div className="relative p-6 lg:p-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
+            <div className="flex items-center gap-4 lg:gap-5">
+              {logo && <img src={logo} alt="Caçarola" className="w-16 h-16 lg:w-20 lg:h-20 shrink-0 rounded-2xl bg-white p-1.5 object-contain shadow-lg" />}
+              <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/75">{eyebrow}</p>
               <h2 className="text-2xl lg:text-4xl font-black mt-1.5 leading-tight">{titulo}</h2>
               <p className="text-sm text-white/80 mt-2">{objetivo}</p>
@@ -491,6 +493,7 @@ export function TopoResultados({ color, eyebrow, titulo, objetivo, chips, invest
                 {chips.map(([Icon, t]) => (
                   <span key={t} className="px-2.5 py-1 rounded-lg bg-white/15 flex items-center gap-1.5"><Icon size={12} /> {t}</span>
                 ))}
+              </div>
               </div>
             </div>
             <div className="text-left lg:text-right">
