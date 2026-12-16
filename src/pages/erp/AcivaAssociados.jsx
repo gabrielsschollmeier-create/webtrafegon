@@ -6,7 +6,7 @@ import { Search } from 'lucide-react'
    · associados.pdf / desativados.pdf: "Cadastro de Empresas Analítico" do sistema da ACIVA, impressos em 06/10/2026
      (79 associações ativas e 54 desativações entre 01/01 e 06/10/2026)
    · Mesmos relatórios anotados à mão pela ACIVA: motivo da saída, meses pagos e serviço de entrada
-   · Informado pela ACIVA: base de 421 associados em 06/10/2026; outubro fechou com 10 novos e 7 saídas; novembro com 10 novos e 3 saídas;
+   · Informado pela ACIVA: base de 421 associados em 06/10/2026; outubro fechou com 10 novos e 7 saídas; novembro com 10 novos e 3 saídas; dezembro (até 15/12) com 8 novos e 13 saídas;
      ticket médio R$60; comissão atual = 2 mensalidades; meta de 15 novos por pessoa do comercial ── */
 
 const ENTRADA = '#2f6fe0'
@@ -18,12 +18,13 @@ const CRITICO = '#dc2626'
 const BASE_06_OUT  = 421
 const OUTUBRO      = { entradas: 10, saidas: 7 }
 const NOVEMBRO     = { entradas: 10, saidas: 3 }
+const DEZEMBRO     = { entradas: 8, saidas: 13, receitaEntrada: 533.78, receitaSaida: 841.11 }
 const TICKET       = 60
 const META_PESSOA  = 15
-const MESES_PERIODO = 11
+const MESES_PERIODO = 11.5
 const DATA_RELATORIO = '2026-10-06'
 
-const MESES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov']
+const MESES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
 const SEDE  = 'Araranguá'
 
 const MOTIVOS = {
@@ -208,15 +209,17 @@ const mediana = arr => {
 /* ── Base e churn ── */
 const BASE_INICIO    = BASE_06_OUT - E.length + S.length
 const BASE_FIM_OUT   = BASE_06_OUT + OUTUBRO.entradas - OUTUBRO.saidas
-const BASE_ATUAL     = BASE_FIM_OUT + NOVEMBRO.entradas - NOVEMBRO.saidas
-const ENTRADAS_ANO   = E.length + OUTUBRO.entradas + NOVEMBRO.entradas
-const SAIDAS_ANO     = S.length + OUTUBRO.saidas + NOVEMBRO.saidas
+const BASE_FIM_NOV   = BASE_FIM_OUT + NOVEMBRO.entradas - NOVEMBRO.saidas
+const BASE_ATUAL     = BASE_FIM_NOV + DEZEMBRO.entradas - DEZEMBRO.saidas
+const ENTRADAS_ANO   = E.length + OUTUBRO.entradas + NOVEMBRO.entradas + DEZEMBRO.entradas
+const SAIDAS_ANO     = S.length + OUTUBRO.saidas + NOVEMBRO.saidas + DEZEMBRO.saidas
 const SALDO_ANO      = ENTRADAS_ANO - SAIDAS_ANO
 const CHURN_ACUM     = SAIDAS_ANO / BASE_INICIO
 const CHURN_MES      = CHURN_ACUM / MESES_PERIODO
 const CHURN_ANO      = 1 - Math.pow(1 - CHURN_MES, 12)
 const CHURN_OUT      = OUTUBRO.saidas / BASE_06_OUT
 const CHURN_NOV      = NOVEMBRO.saidas / BASE_FIM_OUT
+const CHURN_DEZ      = DEZEMBRO.saidas / BASE_FIM_NOV
 const RECEITA_BASE   = BASE_ATUAL * TICKET
 const RECEITA_PERDIDA_ANO = SAIDAS_ANO * TICKET * 12
 
@@ -243,7 +246,7 @@ const TURMA = (() => {
 
 const PAGOS        = REAIS.filter(x => x.pagos > 0).map(x => x.pagos)
 const NUNCA_PAGOU  = REAIS.filter(x => x.pagos === 0).length
-const POR_MES      = [...MESES.slice(0, 9).map((_, i) => E.filter(x => Number(x.data.slice(5, 7)) === i + 1).length), OUTUBRO.entradas, NOVEMBRO.entradas]
+const POR_MES      = [...MESES.slice(0, 9).map((_, i) => E.filter(x => Number(x.data.slice(5, 7)) === i + 1).length), OUTUBRO.entradas, NOVEMBRO.entradas, DEZEMBRO.entradas]
 const DIA_PICO     = Object.entries(countBy(E, x => x.data)).sort((a, b) => b[1] - a[1])[0]
 const UTIL_PICO    = E.filter(x => x.data === DIA_PICO[0] && x.servico === 'Útil').length
 const E_FORA_SEDE  = E.filter(x => cidadeNome(x.cidade) !== SEDE).length
@@ -405,12 +408,12 @@ function Hero({ color }) {
             🤝 Base de associados
           </span>
           <span className="text-[10px] font-bold uppercase tracking-widest" style={{ color: 'rgba(255,255,255,0.5)' }}>
-            Jan a nov/2026 · sistema ACIVA + anotações da equipe
+            Jan a 15/dez/2026 · sistema ACIVA + anotações da equipe
           </span>
         </div>
         <div className="mt-5 flex items-end gap-6 flex-wrap">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider" style={branco55}>Base no fim de novembro</p>
+            <p className="text-[11px] font-bold uppercase tracking-wider" style={branco55}>Base atual (15/12)</p>
             <p className="text-6xl font-black leading-none mt-1 text-white">{BASE_ATUAL}</p>
           </div>
           <div className="flex gap-6 pb-1 flex-wrap">
@@ -451,17 +454,21 @@ function Kpis() {
   )
 }
 
-function MesConsolidado({ titulo, mes, churn, cor, children }) {
+function MesConsolidado({ titulo, mes, churn, cor, sub, children }) {
+  const sinal = n => (n >= 0 ? '+' : '−') + Math.abs(n)
+  const recE = mes.receitaEntrada ?? mes.entradas * TICKET
+  const recS = mes.receitaSaida ?? mes.saidas * TICKET
+  const recL = recE - recS
   const itens = [
     ['Novos', mes.entradas, `média jan–set: ${dec(E.length / 9.1)}`],
     ['Saídas', mes.saidas, `média jan–set: ${dec(S.length / 9.1)}`],
-    ['Saldo', `+${mes.entradas - mes.saidas}`, 'média jan–set: +2,7'],
+    ['Saldo', sinal(mes.entradas - mes.saidas), 'média jan–set: +2,7'],
     ['Churn do mês', `${dec(churn * 100, 2)}%`, `média do ano: ${dec(CHURN_MES * 100, 2)}%`],
-    ['Receita mensal líquida', `+${brl((mes.entradas - mes.saidas) * TICKET)}`, `+${brl(mes.entradas * TICKET)} / −${brl(mes.saidas * TICKET)}`],
+    ['Receita mensal líquida', `${recL >= 0 ? '+' : '−'}${brl(Math.abs(recL))}`, `+${brl(recE)} / −${brl(recS)}${mes.receitaEntrada ? ' (valores reais)' : ''}`],
     ['Meta do comercial', `${pct(mes.entradas, META_PESSOA)}%`, `${mes.entradas} de ${META_PESSOA} (1 pessoa)`],
   ]
   return (
-    <Card titulo={titulo} sub="Números consolidados informados pela ACIVA (lista nominal ainda não recebida)">
+    <Card titulo={titulo} sub={sub || 'Números consolidados informados pela ACIVA (lista nominal ainda não recebida)'}>
       <div className="p-5">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {itens.map(([l, v, s]) => (
@@ -573,7 +580,7 @@ function EntradasPorMes() {
   const max = Math.max(...POR_MES)
   const [hover, setHover] = useState(null)
   return (
-    <Card titulo="Novos associados por mês" sub="Jan–set pelo relatório do sistema; out e nov consolidados pela ACIVA">
+    <Card titulo="Novos associados por mês" sub="Jan–set pelo relatório do sistema; out, nov e dez (até 15/12) consolidados pela ACIVA">
       <div className="p-5">
         <div className="flex items-end gap-1.5 h-44" role="img" aria-label={MESES.map((m, i) => `${m}: ${POR_MES[i]}`).join(', ')}>
           {POR_MES.map((v, i) => (
@@ -581,7 +588,7 @@ function EntradasPorMes() {
               onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
               {hover === i && (
                 <div className="absolute -top-1 -translate-y-full bg-[#1a1d2e] text-white text-[10px] font-bold px-2 py-1 rounded-md whitespace-nowrap z-10">
-                  {MESES[i]}/26 · {v} novos{i >= 9 ? ` · ${[OUTUBRO, NOVEMBRO][i - 9].saidas} saídas` : ''}
+                  {MESES[i]}/26 · {v} novos{i >= 9 ? ` · ${[OUTUBRO, NOVEMBRO, DEZEMBRO][i - 9].saidas} saídas` : ''}
                 </div>
               )}
               <span className="text-[11px] font-bold text-text mb-1 tabular-nums">{v}</span>
@@ -925,7 +932,7 @@ function Acoes() {
 function Cadastro() {
   const itens = [
     ['Motivo e data de saída', 'só existem anotados à mão; o sistema não registra quando nem por que a empresa saiu'],
-    ['Outubro e novembro', 'apenas números consolidados (out: 10 novos e 7 saídas; nov: 10 novos e 3 saídas); falta a lista nominal para atualizar a turma 2026'],
+    ['Outubro a dezembro', 'apenas números consolidados (out: 10/7; nov: 10/3; dez até 15/12: 8/13); falta a lista nominal com data de associação e motivo para atualizar a turma 2026'],
     ['Turma 2025', 'sem o relatório de 2025 não dá para medir a retenção de 12 a 18 meses'],
     ['Litoral Sul Ind. de Churrasqueiras', 'responsável "DASDASDASD", CEP 88.888-888 e sem e-mail'],
     ['E-mail ausente ou inválido', 'Polli Lemes (":"), Sul Fiscal, Vitinho Lanches, Leandro Amaral, Armilar, M6PS, Espaço Animal ("gmai.com")'],
@@ -1025,6 +1032,12 @@ export default function AcivaAssociados({ color = '#16a34a' }) {
     <div className="space-y-5 max-w-6xl">
       <Hero color={color} />
       <Kpis />
+      <MesConsolidado titulo="Dezembro/2026 (até 15/12)" mes={DEZEMBRO} churn={CHURN_DEZ} cor={CRITICO}
+        sub="Planilha de associações e lista de desfiliações enviadas pela ACIVA">
+        🚨 Pior mês do ano em saídas: {DEZEMBRO.saidas} desfiliações contra {DEZEMBRO.entradas} associações, primeiro saldo negativo de 2026.
+        {' '}A base voltou para {BASE_ATUAL}. Ticket real no mês: entradas a {brl(DEZEMBRO.receitaEntrada / DEZEMBRO.entradas)} e saídas a {brl(DEZEMBRO.receitaSaida / DEZEMBRO.saidas)} em média.
+        {' '}Novos de dezembro: Nogueira Revestimento, Mecânica Costa, Alvantino Manutenções, Apollonix Tecnologia, Madepreis, Michela Dallagnolo, Tela Kent e AFPK Embalagens.
+      </MesConsolidado>
       <MesConsolidado titulo="Novembro/2026" mes={NOVEMBRO} churn={CHURN_NOV} cor={VERDE}>
         ✅ Melhor mês do ano em retenção: o mesmo volume de entradas de outubro com menos da metade das saídas.
         {' '}<b>Só {pct(NOVEMBRO.saidas, NOVEMBRO.entradas)}% das entradas repuseram saídas</b> (média do ano: {pct(SAIDAS_ANO, ENTRADAS_ANO)}%). Segurar a saída acelera a base mais do que captar.
