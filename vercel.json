@@ -24,16 +24,5 @@
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
-  ],
-  "functions": {
-    "api/trafego.js": {
-      "maxDuration": 60
-    }
-  },
-  "crons": [
-    {
-      "path": "/api/trafego",
-      "schedule": "0 15 * * *"
-    }
   ]
 }

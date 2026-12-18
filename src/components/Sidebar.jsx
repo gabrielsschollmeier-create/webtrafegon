@@ -7,7 +7,7 @@ import { useData } from '../contexts/DataContext'
 import {
   Settings, Webhook, ChevronRight,
   FolderOpen, Package, Users2, Zap, Shield, BookOpen, Home, LayoutGrid, X,
-  Bot, Flame, Hourglass, Brain, Handshake, GraduationCap, TrendingUp
+  Bot, Flame, Hourglass, Brain, Handshake, GraduationCap
 } from 'lucide-react'
 import clsx from 'clsx'
 import { PERMISSIONS, EMAIL_MODULE_OVERRIDES } from '../data/users-store'
@@ -32,7 +32,6 @@ const navERP = [
   { to: '/home',       icon: Home,           label: 'Inicio' },
   { to: '/erp',        icon: Zap,            label: 'Dashboard' },
   { to: '/clientes',   icon: FolderOpen,     label: 'Clientes' },
-  { to: '/trafego',    icon: TrendingUp,     label: 'Tráfego', donoOnly: true },
   { to: '/entregas',   icon: Package,        label: 'Tarefas' },
   { to: '/equipe',     icon: Users2,         label: 'Equipe' },
   { to: '/playbooks',  icon: BookOpen,       label: 'Playbooks' },
