@@ -19,7 +19,7 @@ on conflict (name) do nothing;
 
 create table if not exists public.client_links (
   id          uuid primary key default gen_random_uuid(),
-  client_id   text not null references public.erp_clients(id) on delete cascade,
+  client_id   text not null,
   label       text not null,
   url         text,
   username    text,
