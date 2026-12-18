@@ -9,6 +9,8 @@ import TaskTemplatesDrawer from '../../components/TaskTemplatesDrawer'
 import UserAvatar from '../../components/UserAvatar'
 import Logo from '../../components/Logo'
 import { cabecalhoLogin } from '../../lib/supabase'
+import ClientLinks from '../../components/ClientLinks'
+import { KeyRound } from 'lucide-react'
 
 // Telas pesadas de resultado/estratégia por cliente — carregadas sob demanda (lazy)
 // para tirar ~700 KB do carregamento inicial do workspace. Nada muda de dado.
@@ -2103,6 +2105,7 @@ export default function WorkspaceDetail({ clientUser, onLogout }) {
   const [saveToast, setSaveToast] = useState(null) // { type: 'ok'|'warn', msg: string }
   const [showTemplates, setShowTemplates] = useState(false)
   const [editingDrive, setEditingDrive] = useState(false)
+  const [showLinks, setShowLinks] = useState(false)
   const [driveInput, setDriveInput] = useState('')
   const [editingName, setEditingName] = useState(false)
   const [nameInput, setNameInput] = useState('')
@@ -2347,6 +2350,13 @@ export default function WorkspaceDetail({ clientUser, onLogout }) {
                 title={client?.driveUrl ? 'Editar link do Drive' : 'Vincular pasta do Drive'}
                 className="w-7 h-7 rounded-lg flex items-center justify-center text-muted hover:text-text-2 hover:bg-surface-2 transition-colors">
                 <Pencil size={12} />
+              </button>
+            )}
+            {!isClientMode && !editingDrive && (
+              <button onClick={() => setShowLinks(true)}
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-all hover:opacity-80"
+                style={{ color: client.color, borderColor: client.color + '50', background: client.color + '12' }}>
+                <KeyRound size={13} /> Links importantes
               </button>
             )}
             {!isClientMode && editingLogo && (
@@ -3506,6 +3516,7 @@ export default function WorkspaceDetail({ clientUser, onLogout }) {
           />
         )}
       </AnimatePresence>
+      {showLinks && !isClientMode && <ClientLinks clientId={id} clientName={client.name} color={client.color} onClose={() => setShowLinks(false)} />}
     </div>
   )
 }
